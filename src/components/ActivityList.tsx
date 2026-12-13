@@ -18,7 +18,8 @@ export function ActivityList({ activities, dispatch }: ActivityListProps) {
     <>
       {activities.map((activity) => {
         const badgeClass = activity.category === 1 ? "bg-green-500" : "bg-orange-500"
-        const removeActivityAction = () => dispatch({ type: "REMOVE_ACTIVITY", payload: activity.id})
+        const removeActivityAction = () => dispatch({ type: "REMOVE_ACTIVITY", payload: activity.id })
+        const saveEditingActivityIdAction = () => dispatch({ type: "SAVE_EDITNG_ACTIVITY_ID", payload: activity.id })
         return (
           <div
             key={activity.id}
@@ -35,7 +36,7 @@ export function ActivityList({ activities, dispatch }: ActivityListProps) {
                 <span className="text-lg">{activity.calories} Kg</span>
               </div>
               <div>
-                <button type="button">
+                <button type="button" onClick={saveEditingActivityIdAction}>
                   <PencilSquareIcon className="text-green-500 size-8" />
                 </button>
                 <button type="button" onClick={removeActivityAction}>
