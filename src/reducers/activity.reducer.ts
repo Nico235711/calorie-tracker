@@ -8,7 +8,7 @@ export type ActivityActions =
 
 export type ActivityState = {
   activities: Activity[]
-  editingActivityId: string
+  editingId: string
 }
 
 const getLocalStorageActivities = (): Activity[] => {
@@ -18,7 +18,7 @@ const getLocalStorageActivities = (): Activity[] => {
 
 export const INITIAL_STATE: ActivityState = {
   activities: getLocalStorageActivities(),
-  editingActivityId: ""
+  editingId: ""
 }
 
 export const activityReducer = (
@@ -27,9 +27,9 @@ export const activityReducer = (
 ) => {
   if (action.type === "SAVE_ACTIVITY") {
     let updatedActivities: Activity[] = []
-    if (state.editingActivityId) {
+    if (state.editingId) {
       updatedActivities = state.activities.map(activity => 
-        activity.id === state.editingActivityId
+        activity.id === state.editingId
         ? { ...activity, ...action.payload }
         : activity
       )
@@ -49,13 +49,13 @@ export const activityReducer = (
     return {
       ...state,
       activities: state.activities.filter(activity => activity.id !== action.payload),
-      editingActivityId: ""
+      editingId: ""
     }
   }
   if (action.type === "SAVE_EDITNG_ACTIVITY_ID") {
     return {
       ...state,
-      editingActivityId: action.payload
+      editingId: action.payload
     }
   }
   if (action.type === "RESET_APP") {

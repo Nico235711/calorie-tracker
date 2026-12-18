@@ -1,8 +1,4 @@
-import type { Activity } from "@/types"
-
-type CalorieTrackerProps = {
-  activities: Activity[]
-}
+import { useActivity } from "@/hooks/useActivity"
 
 function CalorieDisplay ({ text, value }: { text: string, value: number }) {
   return (
@@ -13,7 +9,8 @@ function CalorieDisplay ({ text, value }: { text: string, value: number }) {
   )
 }
 
-export function CalorieTracker({ activities }: CalorieTrackerProps) {
+export function CalorieTracker() {
+  const { state: { activities } } = useActivity()
   const consumedCalories = activities.reduce((accu, activity) => activity.category === 1 ? accu + activity.calories : accu, 0)
   const burnedCalories = activities.reduce((accu, activity) => activity.category === 2 ? accu + activity.calories : accu, 0)
   const diff = consumedCalories - burnedCalories

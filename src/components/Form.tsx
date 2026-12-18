@@ -1,12 +1,7 @@
 import { categories } from "@/data/db";
-import type { ActivityActions, ActivityState } from "@/reducers/activity.reducer";
+import { useActivity } from "@/hooks/useActivity";
 import type { ActivityDraft } from "@/types";
-import { useEffect, useState, type ActionDispatch, type ChangeEvent, type SubmitEvent } from "react";
-
-type FormProps = {
-  state: ActivityState
-  dispatch: ActionDispatch<[actions: ActivityActions]>
-}
+import { useEffect, useState, type ChangeEvent, type SubmitEvent } from "react";
 
 const INITIAL_ACTIVITY_STATE = {
   category: 1,
@@ -14,16 +9,17 @@ const INITIAL_ACTIVITY_STATE = {
   calories: 0
 }
 
-export function Form({ state, dispatch }: FormProps) {
+export function Form() {
+  const { state, dispatch } = useActivity()
   const [activity, setActivity] = useState<ActivityDraft>(INITIAL_ACTIVITY_STATE)
   useEffect(() => {
-    if (state.editingActivityId) {
-      const activity = state.activities.find(activity => activity.id === state.editingActivityId)
+    if (state.editingId) {
+      const activity = state.activities.find(activity => activity.id === state.editingId)
       if (activity) setActivity(activity)
       return
     }
   setActivity(INITIAL_ACTIVITY_STATE)
-  }, [state.editingActivityId]);
+  }, [state.editingId]);
   const placeholderActivity = activity.category === 1 ? "Verduras, frutas, etc" : "Pesas, bici, etc"
   const handleChange = (e: ChangeEvent<HTMLSelectElement | HTMLInputElement>) => {
     const isNumberField = ["calories", "category"].includes(e.target.id)

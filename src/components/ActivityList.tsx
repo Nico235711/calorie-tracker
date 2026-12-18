@@ -1,19 +1,14 @@
 import { categories } from "@/data/db";
-import type { ActivityActions } from "@/reducers/activity.reducer";
+import { useActivity } from "@/hooks/useActivity";
 import type { Activity } from "@/types";
 import { formatName } from "@/utils";
 import { TrashIcon } from "@heroicons/react/24/outline";
 import { PencilSquareIcon } from "@heroicons/react/24/outline";
-import type { ActionDispatch } from "react";
 
-type ActivityListProps = {
-  activities: Activity[];
-  dispatch: ActionDispatch<[actions: ActivityActions]>
-};
-
-export function ActivityList({ activities, dispatch }: ActivityListProps) {
-  const categoryName = (category: Activity["category"]) =>
-    categories.map((cat) => (cat.id === category ? cat.name : ""));
+export function ActivityList() {
+  const { state: { activities }, dispatch } = useActivity()
+  const categoryName = (categoryId: Activity["category"]) =>
+    categories.find((cat) => cat.id === categoryId)?.name;
   return (
     <>
       {activities.map((activity) => {
@@ -23,12 +18,12 @@ export function ActivityList({ activities, dispatch }: ActivityListProps) {
         return (
           <div
             key={activity.id}
-            className="max-w-5xl mx-auto py-10 px-5 bg-white shadow-md relative"
+            className="max-w-5xl mx-auto p-5 bg-white shadow-md"
           >
             <span
-              className={`${badgeClass} text-white text-lg font-semibold absolute top-1 -left-3 py-1 px-3 rounded`}
+              className={`${badgeClass} text-white text-lg font-semibold py-1 px-3 rounded`}
             >
-              {categoryName(+activity.category)}
+              {categoryName(activity.category)}
             </span>
             <div className="flex justify-between items-center">
               <div>
